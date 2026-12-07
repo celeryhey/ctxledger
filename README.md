@@ -1,6 +1,12 @@
 # ctxledger
 
+[![ci](https://github.com/celeryhey/ctxledger/actions/workflows/ci.yml/badge.svg)](https://github.com/celeryhey/ctxledger/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-d8a75b.svg)](LICENSE)
+[![node](https://img.shields.io/badge/node-%3E%3D20-4a5a68.svg)](package.json)
+
 **See exactly where your context window went.**
+
+- **Live sample report:** <https://celeryhey.github.io/ctxledger/> (generated from `samples/session.jsonl`)
 
 Long agent sessions degrade quietly. By the time the model starts forgetting the beginning of the conversation, you have usually spent half the window on three giant tool outputs and one schema dump you already read twice. `ctxledger` reads a session transcript and tells you what actually costs tokens: per block, per role, per tool, plus the verbatim repeats you paid for more than once.
 
