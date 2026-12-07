@@ -1,0 +1,35 @@
+{
+  "name": "ctxledger",
+  "version": "0.1.0",
+  "description": "Token-level accounting for LLM session transcripts: see exactly where your context window went.",
+  "type": "module",
+  "bin": {
+    "ctxledger": "./src/cli.mjs"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.mjs report samples/session.jsonl --html docs/index.html --budget 200000",
+    "sample": "node samples/generate-sample.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "llm",
+    "context-window",
+    "tokens",
+    "observability",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "celeryhey"
+}

@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: demo report builds and stays self-contained
+        run: |
+          npm run demo
+          test -s docs/index.html
+          ! grep -E 'src="http|href="http' docs/index.html
+      - name: CLI enforces the budget
+        run: |
+          node src/cli.mjs check samples/session.jsonl --budget 1m
+          if node src/cli.mjs check samples/session.jsonl --budget 10; then
+            echo "expected check to fail on a 10 token budget"
+            exit 1
+          fi
